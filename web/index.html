@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coche radiocontrol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Coche radiocontrol</h1>
+    <p id="estado">Parado · Dirección centrada</p>
+    <section class="controles" aria-label="Controles del coche">
+      <span></span>
+      <button data-orden="adelante">▲<small>Adelante</small></button>
+      <span></span>
+      <button data-orden="izquierda">◀<small>Izquierda</small></button>
+      <button data-orden="parada" class="parada">■<small>Parada</small></button>
+      <button data-orden="derecha">▶<small>Derecha</small></button>
+      <span></span>
+      <button data-orden="atras">▼<small>Atrás</small></button>
+      <span></span>
+    </section>
+    <p class="ayuda">También puedes usar las flechas del teclado. Espacio = parada.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
