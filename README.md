@@ -1,15 +1,15 @@
 # Coche radiocontrol
 
-Proyecto por fases de Hugo: controlar un cochecito radiocontrol desde una web, con back-end en Python y Arduino.
+Estoy construyendo un coche radiocontrol por fases. La idea es controlarlo desde una página web, con un back-end en Python que pasa las órdenes a un Arduino.
 
-Alcance actual, y solo este: mover el coche hacia adelante, hacia atrás y hacia los lados (dirección). Sin sensores, sin cámara y sin IA por ahora; eso llegará en fases futuras si apetece.
+Por ahora el alcance es solo este: que el coche se mueva hacia adelante, hacia atrás y hacia los lados. Sin sensores, sin cámara y sin IA; si el proyecto crece, ya se irá viendo.
 
-## Estructura
-- `web/` — página de control: adelante, atrás, izquierda, derecha y parada.
-- `backend/` — Python: recibe las órdenes de la web y las pasa al Arduino.
-- `arduino/` — sketch del Arduino Nano 33 IoT: motor DC de tracción (con driver L293D) y servo SG90 de dirección.
-- `docs/` — timeline y funcionamiento.
+## Cómo está organizado
+- `web/` — la página de control: adelante, atrás, izquierda, derecha y parada.
+- `backend/` — Python: recibe las órdenes de la web y se las pasa al Arduino.
+- `arduino/` — el sketch del Arduino Nano 33 IoT: motor DC para la tracción (con driver L293D) y servo SG90 para la dirección.
+- `docs/` — la timeline del proyecto y cómo funciona todo.
 
-## Material
-- Arduino Nano 33 IoT, motor DC pequeño, driver L293D, servo SG90, chasis Lego.
-- Software primero, piezas probadas por separado, prototipo al final.
+## Material que uso
+- Arduino Nano 33 IoT, motor DC pequeño, driver L293D, servo SG90 y un chasis de Lego.
+- Primero el software, luego probar cada pieza por separado y al final montar el prototipo.
