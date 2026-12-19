@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #101418; color: #e8edf2; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+#estado { color: #9fb3c8; min-height: 1.4em; }
+.controles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0; }
+button { padding: 18px 8px; font-size: 28px; border: 1px solid #2c3947; border-radius: 14px; background: #1a222c; color: inherit; cursor: pointer; }
+button small { display: block; font-size: 13px; margin-top: 4px; color: #9fb3c8; }
+button:active, button.activo { background: #24507e; }
+button.parada { background: #5e2121; }
+.ayuda { color: #7d8fa3; font-size: 14px; }
