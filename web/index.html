@@ -10,6 +10,7 @@
   <main>
     <h1>Coche radiocontrol</h1>
     <p id="estado">Parado · Dirección centrada</p>
+
     <section class="controles" aria-label="Controles del coche">
       <span></span>
       <button data-orden="adelante">▲<small>Adelante</small></button>
@@ -21,7 +22,15 @@
       <button data-orden="atras">▼<small>Atrás</small></button>
       <span></span>
     </section>
-    <p class="ayuda">También puedes usar las flechas del teclado. Espacio = parada.</p>
+
+    <section class="deslizadores">
+      <label>Velocidad <span id="valor-velocidad">60%</span>
+        <input id="velocidad" type="range" min="0" max="100" value="60">
+      </label>
+    </section>
+
+    <p class="ayuda">Flechas arriba/abajo: adelante y atrás. Mantén izquierda o derecha
+    y la dirección se mueve poco a poco hasta soltar. Espacio = parada.</p>
   </main>
   <script src="app.js"></script>
 </body>

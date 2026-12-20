@@ -32,7 +32,7 @@ def _buscar_puerto():
     return puertos[0].device if puertos else None
 
 
-def enviar(orden: str) -> dict:
+def enviar(orden: str, valor=None) -> dict:
     """Manda una orden de texto al Arduino. Devuelve si llegó o el error."""
     global _conexion
     if serial is None:
@@ -44,7 +44,11 @@ def enviar(orden: str) -> dict:
                 if not puerto:
                     return {"enviado": False, "error": "No se encontró el Arduino por USB"}
                 _conexion = serial.Serial(puerto, 9600, timeout=1)
-            _conexion.write((orden.upper() + "\n").encode("utf-8"))
+            if orden == "velocidad" and valor is not None:
+                # La web manda 0-100 %; al Arduino va el PWM real (70-255).
+                valor = round(70 + (255 - 70) * int(valor) / 100)
+            texto = orden.upper() if valor is None else f"{orden.upper()} {int(valor)}"
+            _conexion.write((texto + "\n").encode("utf-8"))
             return {"enviado": True, "puerto": _conexion.port}
         except Exception as exc:  # puerto ocupado, cable suelto, etc.
             _conexion = None

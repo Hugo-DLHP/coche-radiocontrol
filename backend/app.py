@@ -31,9 +31,9 @@ def estaticos(archivo):
 def orden():
     datos = request.get_json(silent=True) or {}
     orden_recibida = datos.get("orden", "")
-    resultado = coche.aplicar(orden_recibida)
+    resultado = coche.aplicar(orden_recibida, datos.get("valor"))
     if resultado["ok"]:
-        resultado["arduino"] = arduino_serial.enviar(orden_recibida)
+        resultado["arduino"] = arduino_serial.enviar(orden_recibida, datos.get("valor"))
         registro.guardar(orden_recibida, resultado)
     return jsonify(resultado), (200 if resultado["ok"] else 400)
 
