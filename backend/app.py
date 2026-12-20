@@ -9,6 +9,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from pathlib import Path
 
 from estado import Coche
+import arduino_serial
 import registro
 
 app = Flask(__name__)
@@ -32,6 +33,7 @@ def orden():
     orden_recibida = datos.get("orden", "")
     resultado = coche.aplicar(orden_recibida)
     if resultado["ok"]:
+        resultado["arduino"] = arduino_serial.enviar(orden_recibida)
         registro.guardar(orden_recibida, resultado)
     return jsonify(resultado), (200 if resultado["ok"] else 400)
 
